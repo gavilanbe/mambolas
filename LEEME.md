@@ -11,7 +11,7 @@ JRPG isekai en pixel art, 240×160, un solo HTML sin dependencias: `dist/mambola
 | Enter | Menú y guardar |
 | M | Silenciar |
 
-También con mando.
+También con mando, y con los dedos: en móvil y tableta salen cruceta y botones, en vertical o en horizontal. `Jugar-en-el-movil.command` lo sirve por la wifi de casa y dice qué dirección abrir en el móvil.
 
 ## Construir
 
