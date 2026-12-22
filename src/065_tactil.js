@@ -11,7 +11,7 @@ const TAC=(()=>{const el=document.createElement('div');el.id='tac';el.innerHTML=
  const activa=()=>{if(TACTIL)return;TACTIL=true;document.body.classList.add('tactil');ajusta()};
  addEventListener('pointerdown',e=>{if(e.pointerType!=='touch')return;activa();e.preventDefault();const x=e.clientX,y=e.clientY,k=boton(x,y);if(k){dedos.set(e.pointerId,{t:'b',ks:[k]});navigator.vibrate&&navigator.vibrate(8)}
   else if(Math.hypot(x-C.x,y-C.y)<C.r*1.6)dedos.set(e.pointerId,{t:'d',ks:direc(x,y)});
-  else if(pantalla(x,y)&&(BOC||MODO==='titulo'&&!TI.m||AVISO&&AVISO.n>9000))dedos.set(e.pointerId,{t:'p',ks:['a']});else return;aplica()},{passive:false});
+  else if(pantalla(x,y)&&(BOC||MODO==='titulo'&&!TI.m&&TI.sal===undefined||AVISO&&AVISO.n>9000))dedos.set(e.pointerId,{t:'p',ks:['a']});else return;aplica()},{passive:false});
  addEventListener('pointermove',e=>{const d=dedos.get(e.pointerId);if(!d)return;if(d.t==='d')d.ks=direc(e.clientX,e.clientY);else if(d.t==='b'){const k=boton(e.clientX,e.clientY);if(k&&k!=='st'&&d.ks[0]!=='st')d.ks=[k]}else return;aplica()});
  const fuera=e=>{if(e.pointerType==='touch')AU.arranca();if(dedos.delete(e.pointerId))aplica()};addEventListener('pointerup',fuera);addEventListener('pointercancel',fuera);
  addEventListener('touchend',e=>{AU.arranca();if(e.cancelable)e.preventDefault()},{passive:false});for(const n of['touchmove','gesturestart','dblclick','contextmenu','selectstart'])addEventListener(n,e=>{if(TACTIL&&e.cancelable)e.preventDefault()},{passive:false});

@@ -119,46 +119,12 @@ def iconos():
     for i in range(8): L.pon(moneda(),14,14,7,7,.5,.12,i*PI/4,linea=2.4)
     guarda('monedita',np.concatenate(L.cuece(),1))
 # ---- título
-LET={'M':(22,[(-9,-12,-9,12),(-9,12,0,-2),(0,-2,9,12),(9,12,9,-12)]),'A':(20,[(-8,-12,0,13),(0,13,8,-12),(-5,-4,5,-4)]),'B':(18,[(-6,-12,-6,12),(-6,12,3,11),(3,11,6,6),(6,6,1,1),(-6,1,3,0),(3,0,7,-6),(7,-6,3,-12),(3,-12,-6,-12)]),'L':(16,[(-6,12,-6,-12),(-6,-12,6,-12)]),'S':(17,[(6,9,1,12.5),(1,12.5,-5,10),(-5,10,-5,4),(-5,4,5,-3),(5,-3,6,-9),(6,-9,0,-12.5),(0,-12.5,-7,-9)])}
-def titulo():
-    L=Lote();G['letras']=[]
-    for i,c in enumerate('MAMBOLAS'):
-        m=Mod()
-        if c=='O': m=moneda();sc=1.34;an=30
-        else:
-            an,tr=LET[c];sc=1.2
-            for x0,y0,x1,y1 in tr:
-                d=V(x1-x0,y1-y0,0);l=np.linalg.norm(d)/2;m.box(V((x0+x1)/2,(y0+y1)/2,0),(2.5,l+1.6,3),'#e8b848',R=mirar(d,(0,0,1)),rd=.7,g='l',k=.6)
-                m.box(V((x0+x1)/2,(y0+y1)/2,-2.4),(3.7,l+2.8,2),'#7a2c50',R=mirar(d,(0,0,1)),rd=.7,g='s',k=.6)
-            if i==1: m.con((1,17,0),(6,23,0),2.4,1,'#58c8e0')
-        L.pon(m,44,60,22,38,sc,.1,.0,linea=2.4);G['letras'].append(int(an*sc)+3 if c!='O' else 31)
-    guarda('letras',np.concatenate(L.cuece(),1))
-    H=160;W=240;yy,xx=np.mgrid[0:H,0:W];b=BAY[yy%4,xx%4]
-    cie=[hexa(c) for c in('#1c1848','#2c2060','#482878','#703488','#a04488','#d06080','#f08c78','#f8b880','#fce0a0')];v=(yy/112)**1.15*8.4+b*.9;n=(ruido(H*3,W,60,5)*.6+ruido(H*3,W,20,6)*.4)[(yy*3).clip(0,H*3-1),xx];v=v+np.where(n>.56,1.3,0)+np.where(n>.64,1,0);im=np.array(cie)[np.clip(v,0,8).astype(int)]
-    R=rnd(4);es=(R.random((H,W))<.012)&(yy<52);im[es]=hexa('#f8e8f8');guarda('t_cielo',q5(im).astype(np.uint8))
+def titulo(): # la luna-moneda de Mámbolas; la portada vive en portada.py
+    L=Lote()
     # gran moneda-luna
     O=['#a85c80','#cc7c80','#e8a080','#f8c890','#fce4a8','#fff8d8'];m=moneda(1,O,4.1,2.6,0)
     for i in range(48): a=i*PI/24;m.box((45*S(a),45*math.cos(a),2.6),(.7,1.6,2),O,R=rz(-a))
     L.pon(m,120,120,60,60,1.2,.10,.16,linea=5,tram=.8);guarda('t_luna',L.cuece()[0])
-    def sierra(sem,base,amp,c1,c2,p):
-        a=np.zeros((H,W*2,4),np.uint8);h=sum(ruido(3,W*2+8,q,sem+i)[1,:W*2]*k for i,(q,k) in enumerate(((p,.6),(p//3+2,.28),(p//8+2,.12))));top=(base-h*amp).astype(int);Y,X=np.mgrid[0:H,0:W*2];m_=Y>=top[None];g=np.gradient(top)[None];l=(np.repeat(np.repeat(g,H,0),1,1)<0)^(ruido(H,W*2,7,sem+9)>.72);d=Y-top[None]
-        c=np.where((l&(d<26-(X%3)))[...,None],hexa(c2),hexa(c1));a[...,:3]=q5(c);a[...,3]=m_*255;return a
-    guarda('t_sierra1',sierra(20,124,52,'#64386c','#98507c',46));guarda('t_sierra2',sierra(31,136,34,'#3c2858','#5c3868',34))
-    # tres amigos de espaldas en la peña, capa al viento: 6 cuadros
-    fr=[]
-    for t in range(6):
-        for k,p in(('marc',dict(hR=(-.35,-.8,.2),hL=(.5,-.42,-.1),fR=(-.18,0,0),fL=(.18,0,0),arma=(-.5,-.86,.1),lean=(-.04,0,.1))),('nahuel',dict(root=(0,-.02,0),hR=(-.4,-.7,.1),hL=(.4,-.75,.1),fR=(-.15,0,-.1),fL=(.15,0,.2),arma=(-.6,-.75,.2),arma2=(.6,-.75,.2),head=(-.12,0,-.2))),('carlos',dict(hR=(-.6,.1,.1),hL=(.35,-.8,.1),fR=(-.18,0,0),fL=(.2,0,0),arma=(-.05,.99,0),lean=(-.05,0,-.1)))):
-            L.pon(persona(E[k],{**p,'t':t/6,'sw':(.9+.35*S(t/6*2*PI),-.2)},PB),90,120,45,104,1.5,.12,PI+{'marc':.25,'nahuel':-.1,'carlos':-.3}[k],linea=2,gan=.92)
-    r=L.cuece()
-    for j,k in enumerate(('marc','nahuel','carlos')): guarda('t_'+k,np.concatenate([r[t*3+j] for t in range(6)],1))
-    w=288;h=70;X=np.arange(w);per=np.interp(X,[0,20,52,74,100,190,216,238,268,288],[66,58,47,24,17,16,25,45,60,68])+(ruido(3,w,9,3)[1]-.5)*7;Y,X=np.mgrid[0:h,0:w];d=Y-per[None].astype(int);M_=d>=0
-    e,c,cx,cy=voro(h,w,17,20,61,True);RR=rampa('#6c5478',9,osc=.25,cla=.6);v=3.8+c*2-cx*3.4-cy*1.2-d/60*3;v=np.where(e<.07,.3,v);k=tono(RR,v);HH=rampa('#7c7048',8,osc=.4);fl=3+(ruido(h,w,3,8)*7).astype(int);t=d<=fl;k[t]=tono(HH,4.6-d*.35+(rnd(2).random((h,w))<.14)*2)[t];k[d==0]=HH[7]
-    a=np.zeros((h+10,w,4),np.uint8);a[10:,:,:3]=q5(k);a[10:,:,3]=M_*255
-    R=random.Random(3)
-    for _ in range(90):
-        x=R.randrange(60,228);y0=int(per[x])+10
-        for q in range(R.randrange(2,7)): a[y0-q,min(w-1,x+q//3)]=(*q5(HH[3+q//2]),255)
-    guarda('t_pena',a)
 # ---- fondos de batalla
 def fondos():
     D=hornea_deco();W=512;H=96
@@ -192,7 +158,7 @@ def todo():
     t=time.time();sel=sys.argv[1:]
     if not sel: # todas las etapas a la vez, cada una en su proceso
         ps=[(e,subprocess.Popen([sys.executable,__file__,e])) for e in('campo','batalla','iconos','titulo','fondos','retratos','deco','mapas')]
-        mal=[e for e,p in ps if p.wait()];print('total',round(time.time()-t,1),'s','FALLAN' if mal else 'ok',mal);sys.exit(bool(mal))
+        ps.append(('portada',subprocess.Popen([sys.executable,os.path.join(AQUI,'portada.py')])));mal=[e for e,p in ps if p.wait()];print('total',round(time.time()-t,1),'s','FALLAN' if mal else 'ok',mal);sys.exit(bool(mal))
     def q(n): return n in sel
     j=os.path.join(OUT,'..','gen_%s.json'%'_'.join(sel))
     if q('campo'): campo()

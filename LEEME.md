@@ -28,3 +28,6 @@ También con mando, y con los dedos: en móvil y tableta salen cruceta y botones
 
 - `src/01_nucleo.js` entrada, fuente, audio, corrutinas · `02_campo.js` mapas, diálogos, poderes · `03_batalla.js` combate, magias, estadísticas · `04_menu.js` · `05_guion.js` historia · `06_titulo.js` · `07_main.js`
 - `tools/gente.py` personajes · `bichos.py` enemigos · `retratos.py` · `mundo.py` mapas · `musica.py`
+
+## Portada
+`src/06_titulo.js` (secuencia) y `tools/portada.py` (arte; se puede hornear una sola etapa: `portada.py heroes`). La moneda se lanza, cae de canto y se abre entre la azotea y el otro mundo; al empezar se entra por su agujero. En la portada vale cualquier tecla, clic o toque.
