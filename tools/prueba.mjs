@@ -1,6 +1,6 @@
 // uso: node tools/prueba.mjs guion.js  (el guion exporta async (J)=>{})
 import {createRequire} from 'module';import {pathToFileURL} from 'url';import fs from 'fs';import path from 'path';
-const req=createRequire(process.env.PUP||'/Users/nahuelgavilanbernal/dev/sideprojects/nahu-gavi-siesta/package.json');const pup=req('puppeteer-core');
+const req=createRequire(process.env.PUP||import.meta.url);const pup=req('puppeteer-core');
 const b=await pup.launch({executablePath:'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',headless:'new',args:['--mute-audio','--allow-file-access-from-files']});
 const p=await b.newPage();await p.setViewport({width:720,height:480});const err=[];p.on('pageerror',e=>{err.push(e.stack||e.message)});p.on('console',m=>{if(m.type()==='error')err.push(m.text())});
 await p.goto(pathToFileURL(path.resolve('dist/mambolas.html')).href);

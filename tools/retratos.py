@@ -3,7 +3,9 @@ from gente import *
 PR=dict(k='r',leg=20,hip=2.7,tor=12.5,sh=6.6,hr=6.2,au=7.2,al=7.2,ra=2.0,rl=2.5,rt=4.7,nk=3.3,pie=3)
 W,Hh=48,48
 EXP=['n','feliz','enfado','sorpresa','triste','cerrado']
+EXPH=EXP+[e+'+' for e in EXP] # con la boca abierta, para hablar
 def cara(img,op,s,e,yaw,cx,cy,sc,m):
+    habla=e.endswith('+');e=e.rstrip('+')
     piel=np.array([hexa(c) for c in s['piel']]);hr=PR['hr']*s.get('cab',1);o=q5(hexa(NEGRO));bl=q5(hexa('#fbf6f0'));ir=rampa(s.get('ojo','#3a2820'));ce=rampa(s.get('ceja',s.get('pelo_c','#302028')).lstrip('~*'))
     pel=V(0,20*s.get('alto',1),0);H=m.H
     def pr(x,y,z):
@@ -67,6 +69,10 @@ def cara(img,op,s,e,yaw,cx,cy,sc,m):
         if s.get('sonrisa'): px(x+3*f,y-1,lab)
         if not b:
             for i in range(-1,2): px(x+i,y+1,lb2 if s.get('labio') else piel[2])
+    if habla:
+        for i in range(-1,3):
+            for j in range(0,4 if e in('feliz','sorpresa') else 3):
+                if not(j in(0,3) and i in(-1,2)): px(x+i,y+j,lab if j<2 else q5(hexa('#d87078')))
 R={'nahuel':dict(sonrisa=1),'marc':dict(sonrisa=1),'carlos':dict(mand=.52,cejag=1),'wert':dict(ojeras=1),'ibarne':dict(mand=.36,labio='#a04840',rimel=1),'urraca':dict(mand=.33,labio='#e06090',rimel=1),'olalla':dict(mand=.38,ojeras=1),'nahuel_c':dict(sonrisa=1),'nahuel_h':dict(sonrisa=1),'carlos_h':dict(mand=.52,cejag=1),'marc_c':dict(sonrisa=1),'carlos_c':dict(mand=.52,cejag=1),'preso':dict(ojeras=1,cejag=1),'nina':dict(mand=.34),'posadera':dict(mand=.4,labio='#c05050'),'mercader':dict(sonrisa=1,cejag=1)}
 def hornea_retratos():
     L=Lote();inf=[]
@@ -79,7 +85,7 @@ def hornea_retratos():
         L.pon(m,W,Hh,cx,cy,sc,.08,yaw,ss=6,linea=1.1);inf.append((n,s,yaw,cx,cy,sc,m))
     out={}
     for im,(n,s,yaw,cx,cy,sc,m) in zip(L.cuece(),inf):
-        for e in EXP: k=im.copy();cara(k,None,s,e,yaw,cx,cy,sc,m);out[n,e]=k
+        for e in EXPH: k=im.copy();cara(k,None,s,e,yaw,cx,cy,sc,m);out[n,e]=k
     return out
 if __name__=='__main__':
     r=hornea_retratos();hoja([v for k,v in r.items() if k[0] in('nahuel','marc','carlos','wert','ibarne','urraca','olalla','posadera')],12,3,(60,80,110)).save('shots/retratos.png')

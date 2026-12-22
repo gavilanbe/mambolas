@@ -1,7 +1,7 @@
 import sys,json,time,random
 from bichos import *
 from decorado import hornea_deco
-from retratos import hornea_retratos,EXP
+from retratos import hornea_retratos,EXPH
 import mundo
 from mundo import *
 OUT=os.path.join(AQUI,'..','build','img');os.makedirs(OUT,exist_ok=True);G={}
@@ -158,7 +158,7 @@ def todo():
     t=time.time();sel=sys.argv[1:]
     if not sel: # todas las etapas a la vez, cada una en su proceso
         ps=[(e,subprocess.Popen([sys.executable,__file__,e])) for e in('campo','batalla','iconos','titulo','fondos','retratos','deco','mapas')]
-        ps.append(('portada',subprocess.Popen([sys.executable,os.path.join(AQUI,'portada.py')])));mal=[e for e,p in ps if p.wait()];print('total',round(time.time()-t,1),'s','FALLAN' if mal else 'ok',mal);sys.exit(bool(mal))
+        ps.append(('rotulos',subprocess.Popen([sys.executable,os.path.join(AQUI,'rotulos.py')])));ps.append(('portada',subprocess.Popen([sys.executable,os.path.join(AQUI,'portada.py')])));mal=[e for e,p in ps if p.wait()];print('total',round(time.time()-t,1),'s','FALLAN' if mal else 'ok',mal);sys.exit(bool(mal))
     def q(n): return n in sel
     j=os.path.join(OUT,'..','gen_%s.json'%'_'.join(sel))
     if q('campo'): campo()
@@ -167,7 +167,7 @@ def todo():
     if q('titulo'): titulo()
     if q('fondos'): fondos()
     if q('retratos'):
-        r=hornea_retratos();ns=sorted({k[0] for k in r});guarda('retratos',np.concatenate([np.concatenate([r[n,e] for e in EXP],1) for n in ns],0));G['retratos']=ns;G['exp']=EXP
+        r=hornea_retratos();ns=sorted({k[0] for k in r});guarda('retratos',np.concatenate([np.concatenate([r[n,e] for e in EXPH],1) for n in ns],0));G['retratos']=ns;G['exp']=EXPH
     if q('deco'):
         D=hornea_deco();x=y=h=0;W=760;at={};S=np.zeros((1200,W,4),np.uint8)
         for k,(im,ax,ay,f) in sorted(D.items(),key=lambda q:-q[1][0].shape[0]):

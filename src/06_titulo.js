@@ -57,7 +57,7 @@ function sale(){const m=TI;m.sal=0;m.w=m.gi>=0?m.aw:m.w;m.gi=-1;m.abre=0;SON.sal
 function sale_paso(){const m=TI,e=++m.sal;if(e<S1&&e%5===0)T_(500+e*16,.06,{v:.07,t:'sine'});if(e===14){SON.golpe(.8);m.sh=4}
  if(e===S1){R_(1,{v:.4,f:260,f2:1800,at:.6});SON.moneda();if(m.s&&m.i===1){P=m.s;carga(P.mapa,P.x,P.y,P.dir)}else{m.s=null;nueva();carga('azotea',5,10,2)}MODO='titulo'}
  if(e>=S2){const sg=m.s;MODO='campo';if(sg)arranca_mapa(1);else intro0()}}
-function intro0(){if(!MAP||P.mapa!=='azotea'||MAP.n!=='azotea')carga('azotea',5,10,2);rotulo('Una azotea, agosto','neon');arranca_mapa(1);MAP.ya=1;escena((function*(){yield*esp(130);yield*di('carlos','¡Nahuel! ¡Que se nos muere la noche!',{e:'feliz'});yield*di('marc','La noche está bien. Lo que se muere es la bebida. Mira en la caja, anda.')})())}
+function intro0(){if(!MAP||P.mapa!=='azotea'||MAP.n!=='azotea')carga('azotea',5,10,2);rotulo('azotea');arranca_mapa(1);MAP.ya=1;escena((function*(){yield*esp(130);yield*di('carlos','¡Nahuel! ¡Que se nos muere la noche!',{e:'feliz'});yield*di('marc','La noche está bien. Lo que se muere es la bebida. Mira en la caja, anda.')})())}
 const T2=lienzo(W,H);
 function sale_pinta(){const m=TI,e=m.sal,an=e<14?0:(e-14)/38*60+(e>S1?0:0);
  mundo(m.w,m.t,{sinm:1,mon:0,mk:max(0,1-e/12),q:i=>e<8+i*4?.05*min(1,e/6):0,dy:i=>{const u=e-8-i*4;return u<0?0:-u*5.2+u*u*.3}});letras(FIN_,{sal:e});
