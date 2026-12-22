@@ -67,7 +67,7 @@ def cara(img,op,s,e,yaw,cx,cy,sc,m):
         if s.get('sonrisa'): px(x+3*f,y-1,lab)
         if not b:
             for i in range(-1,2): px(x+i,y+1,lb2 if s.get('labio') else piel[2])
-R={'nahuel':dict(sonrisa=1),'marc':dict(sonrisa=1),'carlos':dict(mand=.52,cejag=1),'wert':dict(ojeras=1),'ibarne':dict(mand=.36,labio='#a04840',rimel=1),'urraca':dict(mand=.33,labio='#e06090',rimel=1),'olalla':dict(mand=.38,ojeras=1),'nahuel_c':dict(sonrisa=1),'marc_c':dict(sonrisa=1),'carlos_c':dict(mand=.52,cejag=1),'preso':dict(ojeras=1,cejag=1),'nina':dict(mand=.34),'posadera':dict(mand=.4,labio='#c05050'),'mercader':dict(sonrisa=1,cejag=1)}
+R={'nahuel':dict(sonrisa=1),'marc':dict(sonrisa=1),'carlos':dict(mand=.52,cejag=1),'wert':dict(ojeras=1),'ibarne':dict(mand=.36,labio='#a04840',rimel=1),'urraca':dict(mand=.33,labio='#e06090',rimel=1),'olalla':dict(mand=.38,ojeras=1),'nahuel_c':dict(sonrisa=1),'nahuel_h':dict(sonrisa=1),'carlos_h':dict(mand=.52,cejag=1),'marc_c':dict(sonrisa=1),'carlos_c':dict(mand=.52,cejag=1),'preso':dict(ojeras=1,cejag=1),'nina':dict(mand=.34),'posadera':dict(mand=.4,labio='#c05050'),'mercader':dict(sonrisa=1,cejag=1)}
 def hornea_retratos():
     L=Lote();inf=[]
     for n,ex in R.items():

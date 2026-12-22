@@ -202,10 +202,12 @@ def arma(m,t,q,d,g,s):
 TEZ='#e8b088';TEZM='#d89868';TEZC='#f0c8a0';TEZO='#9a6040'
 E={}
 E['nahuel_c']=dict(piel=TEZM,pelo='corto',pelo_c='#2c2430',orejas='elfo',ojo='#5a7a30',top='#e8dcc0',corta=1,pan='#4a6090',bota='#c8c0b8',corp=.97,cinto='#604838')
+E['nahuel_h']={**E['nahuel_c'],'orejas':None}
 E['nahuel']=dict(piel=TEZM,pelo='corto',pelo_c='#2c2430',orejas='elfo',ojo='#5a7a30',top='#6a7450',manga='#50583e',ante='#8a6a48',pecho='#7a6040',pan='#54504c',bota='#6a4a34',bufanda='#4a9a94',falda=('#6a7450',.42,1.12),cinto='#4a3428',corp=.95,arma='daga',arma2='daga',botaalta=1)
 E['marc_c']=dict(piel=TEZ,pelo='coleta',pelo_c='~#7c4a2a',ojo='#a06820',top='#a83c38',corta=1,pan='#3a3a48',bota='#383040',corp=1.03,cinto='#282028')
 E['marc']=dict(piel=TEZ,pelo='coleta',pelo_c='~#7c4a2a',ojo='#a06820',top='#8a3a30',manga='#8a3a30',ante='#6a4630',pecho='#8a5a38',pan='#5a4438',bota='#54382c',greba='#98a4b4',hombrera='#a8b0c0',hborde='#c87038',falda=('#a04834',.5,1.2),orla='#d89048',cinto='#483028',puno='#98a4b4',guante='#54382c',corp=1.08,arma='espada',botaalta=1)
 E['carlos_c']=dict(piel=TEZC,barba='#4a2c22',barbal=1.25,cuernos='#3a80d8',rabo='#3a80d8',ojo='#3070b0',ceja='#4a2c22',top='#38343e',corta=1,pan='#8a8068',bota='#b05048',corp=1.26,alto=1.04)
+E['carlos_h']={**E['carlos_c'],'cuernos':None,'rabo':None}
 E['carlos']=dict(piel=TEZC,barba='#4a2c22',barbal=1.25,cuernos='#3a80d8',rabo='#3a80d8',ojo='#3070b0',ceja='#4a2c22',top='#34303e',solapa='#d84890',ribete='#f0c030',pan='#3a3444',bota='#2c2834',abrigo=('#34303e',.86,'#30b8b0'),puno='#d84890',cinto='#30b8b0',guante='#2c2834',corp=1.24,alto=1.04,arma='guadana')
 E['wert']=dict(piel='#e0c0a8',pelo='greña',pelo_c='~#3a3c52',barba='~#4a4650',barbal=.35,fina=1,ojo='#707888',top='#2c2a34',ante='#383844',pecho='#3c3e4c',pan='#2a2830',bota='#28262e',greba='#484a5c',hombrera='#4a4c60',hborde='#80889c',capa=('#282430',.82,None),cinto='#584838',hebilla='#9098a8',guante='#28262e',corp=1.06,alto=1.05,arma='mandoble',falda=('#2c2a34',.45,1.15))
 E['olalla']=dict(piel=TEZM,pelo='trenza',pelo_c='#a8a4a8',ojo='#406080',top='#c89030',pecho=None,pan='#405068',bota='#584030',falda=('#c89030',.62,1.4),orla='#a06820',cinto='#50606c',corp=1.06,cab=1,arma='garfio')

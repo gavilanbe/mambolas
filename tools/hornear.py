@@ -151,7 +151,14 @@ def titulo():
             L.pon(persona(E[k],{**p,'t':t/6,'sw':(.9+.35*S(t/6*2*PI),-.2)},PB),90,120,45,104,1.5,.12,PI+{'marc':.25,'nahuel':-.1,'carlos':-.3}[k],linea=2,gan=.92)
     r=L.cuece()
     for j,k in enumerate(('marc','nahuel','carlos')): guarda('t_'+k,np.concatenate([r[t*3+j] for t in range(6)],1))
-    m=Mapa('x',18,8,' ','otono',77);m.e('#',9,6,9.6,4.6);m.pinta();P_=np.zeros((128,288,4),np.uint8);P_[...,:3]=q5(m.img*np.array([.62,.5,.72]));P_[...,3]=((m.T!=' ')|getattr(m,'cara'))*255;guarda('t_pena',P_)
+    w=288;h=70;X=np.arange(w);per=np.interp(X,[0,20,52,74,100,190,216,238,268,288],[66,58,47,24,17,16,25,45,60,68])+(ruido(3,w,9,3)[1]-.5)*7;Y,X=np.mgrid[0:h,0:w];d=Y-per[None].astype(int);M_=d>=0
+    e,c,cx,cy=voro(h,w,17,20,61,True);RR=rampa('#6c5478',9,osc=.25,cla=.6);v=3.8+c*2-cx*3.4-cy*1.2-d/60*3;v=np.where(e<.07,.3,v);k=tono(RR,v);HH=rampa('#7c7048',8,osc=.4);fl=3+(ruido(h,w,3,8)*7).astype(int);t=d<=fl;k[t]=tono(HH,4.6-d*.35+(rnd(2).random((h,w))<.14)*2)[t];k[d==0]=HH[7]
+    a=np.zeros((h+10,w,4),np.uint8);a[10:,:,:3]=q5(k);a[10:,:,3]=M_*255
+    R=random.Random(3)
+    for _ in range(90):
+        x=R.randrange(60,228);y0=int(per[x])+10
+        for q in range(R.randrange(2,7)): a[y0-q,min(w-1,x+q//3)]=(*q5(HH[3+q//2]),255)
+    guarda('t_pena',a)
 # ---- fondos de batalla
 def fondos():
     D=hornea_deco();W=512;H=96
@@ -179,7 +186,7 @@ def fondos():
     a=cielo(['#5c4c98','#8c60a0','#c88098','#f0a888','#f8d098'],1,16);I=I_(a);fila(I,['robleo','roble2','columna'],78,16,3,'#a87898',.5,.7);fila(I,['robleo','columna','robleo','columnar','roble2'],92,13,9);F['canto']=(I,'otono','.')
     a=cielo(['#382868','#583878','#8c5490','#c87898','#f0a8a0','#f8d0a8'],1.4,20);I=I_(a);fila(I,['columna','columnar','columna'],93,7,3);F['cumbre']=(I,'cumbre','Q')
     for k,(I,t,ch) in F.items():
-        guarda('f_'+k,I);m=Mapa('x',24,24,ch,t,50);m.pinta();guarda('s_'+k,m.img)
+        guarda('f_'+k,I);m=Mapa('x',24,24,ch,t,50);m.pinta();guarda('s_'+k,m.img[...,:3])
     G['fondos']=list(F)
 def todo():
     t=time.time();sel=sys.argv[1:]
